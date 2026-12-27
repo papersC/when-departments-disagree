@@ -53,6 +53,10 @@ No API key was available in the execution environment, so the drafting sample wa
 
 At a retrieval depth of 4 the filtered pooled baseline (B2F) matches the proposed framework on coverage, 0.897 against 0.899. Its attribution and silent wrong answer rates remain worse.
 
+`code/rebuilt_analyses.py` writes `results/rebuilt_analyses.json` (about 4 minutes on two cores). It reimplements the registration error, B2FL and incomplete tagging analyses of Section 4.4 from their description, because the original scripts were not retained. The B2FL and incomplete tagging values match those first reported. The registration error values differ slightly because the random draws differ.
+
+Not included: the outputs of the GPT-4.1 arm, the natural prose rewrite and the ledger measurements.
+
 ## Reproducing
 
 Unzip `artefact.zip`, then from `code/` run `python run_experiments.py` (about 200 s) followed by `python make_figures.py`. The global seed is 20260902. `score_llm_batches.py` recomputes the operating point from the stored model returns in `results/llm_returns/`.
