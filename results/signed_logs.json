@@ -1,0 +1,80 @@
+{
+ "targets": [
+  8,
+  10,
+  45,
+  54,
+  87,
+  101,
+  141,
+  159,
+  180,
+  185,
+  229,
+  232,
+  234,
+  240,
+  242,
+  269,
+  275,
+  279,
+  288,
+  297
+ ],
+ "audit_every": 100,
+ "attacks": {
+  "early/signed": {
+   "detected": "0/20",
+   "answers_before_detection": null
+  },
+  "lattice/signed": {
+   "detected": "0/20",
+   "answers_before_detection": null
+  },
+  "split/signed": {
+   "detected": "0/20",
+   "answers_before_detection": null
+  },
+  "rewrite/signed": {
+   "detected": "0/20",
+   "answers_before_detection": null
+  },
+  "early/retained": {
+   "detected": "0/20",
+   "answers_before_detection": null
+  },
+  "lattice/retained": {
+   "detected": "0/20",
+   "answers_before_detection": null
+  },
+  "split/retained": {
+   "detected": "0/20",
+   "answers_before_detection": null
+  },
+  "rewrite/retained": {
+   "detected": "20/20",
+   "answers_before_detection": 47.2
+  },
+  "early/cosigned": {
+   "detected": "20/20",
+   "answers_before_detection": 47.2
+  },
+  "lattice/cosigned": {
+   "detected": "20/20",
+   "answers_before_detection": 47.2
+  },
+  "split/cosigned": {
+   "detected": "20/20",
+   "answers_before_detection": 47.2
+  },
+  "rewrite/cosigned": {
+   "detected": "20/20",
+   "answers_before_detection": 47.2
+  }
+ },
+ "append_ms": {
+  "signed": 0.034,
+  "retained": 0.053,
+  "cosigned": 0.123
+ }
+}

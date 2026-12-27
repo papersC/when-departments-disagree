@@ -1,0 +1,7 @@
+{
+  "name": "brain-ledger",
+  "private": true,
+  "type": "commonjs",
+  "scripts": { "hardhat": "node run_hardhat.js", "geth": "node run_geth.js" },
+  "dependencies": { "ethers": "6.13.4", "hardhat": "2.22.17", "solc": "0.8.20" }
+}

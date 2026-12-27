@@ -87,14 +87,23 @@ accompanied by a sweep over λ from 0.0 to 1.0.
 Returns are in `results/llm_returns/returns_part1.json` and
 `returns_part2.json`, verbatim. Prompts are in `prompts.json`.
 
-## Analytical, not measured
+## Ledger measurements
 
-- **All gas figures.** 186,852 gas per settlement and 41,512 per epoch anchor
-  are computed from the standard opcode schedule (21,000 tx base + 16 gas per
-  calldata byte + 20,000 per new storage slot + log costs). No chain or testnet
-  deployment was performed.
-- The Solidity contracts in `code/contracts/` **have not been audited**. They
-  are a specification of the on-chain interface, not production code.
+- Gas, write time violations and latency are **measured** by `code/ledger/` and
+  stored in `ledger_hardhat.json` and `ledger_geth.json`. Gas comes from
+  transaction receipts.
+- The `E7.gas` entry of `results.json` is an earlier **analytical** estimate from
+  the opcode schedule. The measured values supersede it.
+- All nodes ran on one host. The Solidity contracts **have not been audited**.
+- `signed_logs.json` compares three signed logs under an adversarial operator.
+  The outcomes follow from what each log allows the operator to rebuild. The
+  append costs are measured without network delay.
+
+## GPT-4.1 arm
+
+`code/run_gpt41.py` implements the arm. The replies behind the values first
+reported were not retained. No GPT-4.1 output is part of this repository until
+`results/gpt41/` is present.
 
 ## Known measurement artefacts
 
@@ -127,7 +136,7 @@ Stated before the experiments were run, and reported either way:
 
 ## Post-review runs (`results/robustness.json`)
 
-Added after a five-reviewer audit. `results.json` is unchanged and still
+Added after an internal review. `results.json` is unchanged and still
 reproduces byte for byte; everything below lives in `robustness.json` and is
 produced by `code/robustness.py` and `code/extra_systems.py`.
 
@@ -156,7 +165,7 @@ produced by `code/robustness.py` and `code/extra_systems.py`.
   at 0.343 coverage and 0.482 escalation precision. **The coverage advantage
   falls from 0.373 to 0.164 once the affordances are granted; the attribution
   advantage is unaffected.**
-- **E13 rule-order variants.** Two reviewer-proposed corrections implemented and
+- **E13 rule-order variants.** Two proposed corrections implemented and
   measured. Restricting the definitional test to a shared subject: precision
   1.000, recall 0.590 → 0.077, silent 0.100 → 0.232. Evaluating it before the
   contradiction test: recall → 0.192, silent → 0.211. Both degrade the system;

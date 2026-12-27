@@ -1,0 +1,35 @@
+{
+ "client": "geth 1.13.15",
+ "consensus": "Clique",
+ "sealers": 4,
+ "period_s": 2,
+ "evm": "paris",
+ "hosts": 1,
+ "single_query": {
+  "mean_s": 7.08,
+  "p95_s": 7.95,
+  "n": 40,
+  "note": "until the settlement is visible on all four nodes"
+ },
+ "burst_400": {
+  "mean_s": 18.95,
+  "p95_s": 23.95,
+  "n": 400,
+  "throughput_qps": 16.6,
+  "settle_gas": 132389,
+  "fullest_block": 0.9
+ },
+ "attacks_prevented": {
+  "settlement_before_commitment": "20/20",
+  "lattice_change_without_quorum": "20/20",
+  "split_view": "20/20",
+  "rewrite_of_settled_record": "20/20"
+ },
+ "records_identical_on_all_nodes": "400/400",
+ "one_sealer_stopped": {
+  "settled": "20/20",
+  "mean_s": 6.56,
+  "p95_s": 7.91,
+  "n": 20
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "network": "Hardhat Network 2.22.17",
+ "hardfork": "shanghai",
+ "solc": "0.8.20",
+ "optimizer_runs": 200,
+ "gas": {
+  "key_registration": {
+   "mean": 45216,
+   "max": 45216,
+   "n": 5
+  },
+  "type_rule": {
+   "mean": 77908,
+   "max": 94330,
+   "n": 25
+  },
+  "precedence_chain": {
+   "mean": 54252,
+   "max": 54257,
+   "n": 10
+  },
+  "approval": {
+   "mean": 77997,
+   "max": 100176,
+   "n": 3
+  },
+  "lattice_total": 2724218,
+  "epoch_root": {
+   "mean": 50590,
+   "max": 50591,
+   "n": 70
+  },
+  "cross_commitment": {
+   "mean": 45803,
+   "max": 45804,
+   "n": 14
+  },
+  "epoch_total": {
+   "mean": 298752,
+   "max": 298759,
+   "n": 14
+  },
+  "context_commitment": {
+   "mean": 48765,
+   "max": 48768,
+   "n": 1524
+  },
+  "settlement": {
+   "mean": 132362,
+   "max": 135934,
+   "n": 400
+  },
+  "query_total": {
+   "mean": 318159,
+   "max": 379774,
+   "n": 400
+  }
+ },
+ "settlement_by_departments": {
+  "2": {
+   "mean": 126948,
+   "max": 126961,
+   "n": 20
+  },
+  "3": {
+   "mean": 129939,
+   "max": 129952,
+   "n": 128
+  },
+  "4": {
+   "mean": 132931,
+   "max": 132943,
+   "n": 160
+  },
+  "5": {
+   "mean": 135922,
+   "max": 135934,
+   "n": 92
+  }
+ },
+ "departments_routed_mean": 3.81,
+ "queries_per_30M_block": 94,
+ "violations": {
+  "context_commitment_unregistered_key": "reverted",
+  "epoch_root_unregistered_key": "reverted",
+  "settlement_without_context": "reverted",
+  "second_settlement": "reverted",
+  "type_rule_non_registrar": "reverted",
+  "rewrite_sealed_epoch": "reverted",
+  "context_commitment_rewrite": "reverted",
+  "settlement_by_non_authority": "reverted",
+  "lattice_change_by_one_registrar": "no effect"
+ },
+ "citations_admitted": "400/400",
+ "latency": {
+  "1s": {
+   "mean_s": 4.09,
+   "p95_s": 5.05,
+   "n": 400,
+   "throughput_qps": 77.1,
+   "settle_gas": 132362,
+   "first": 132,
+   "last": 134
+  },
+  "2s": {
+   "mean_s": 7.88,
+   "p95_s": 9.95,
+   "n": 400,
+   "throughput_qps": 39.7,
+   "settle_gas": 132362,
+   "first": 132,
+   "last": 134
+  }
+ }
+}

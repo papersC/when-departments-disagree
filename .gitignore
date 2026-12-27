@@ -1,25 +1,28 @@
-﻿# Python
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-env/
-.ipynb_checkpoints/
-.pytest_cache/
-# Secrets / local config
-.env
-.env.*
-*.pem
-*.key
-*.pfx
+
 # Data and large artefacts
-data/raw/
+# OS / LaTeX noise
+# Secrets / local config
+*.aux
+*.ckpt
+*.key
+*.log
+*.pem
+*.pfx
 *.pt
 *.pth
-*.ckpt
-# OS / LaTeX noise
+*.py[cod]
 .DS_Store
+.env
+.env.*
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
 Thumbs.db
-*.aux
-*.log
-
+__pycache__/
+code/ledger/artifacts/
+code/ledger/cache/
+data/raw/
+env/
+node_modules/
+venv/
+﻿# Python

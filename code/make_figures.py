@@ -1,7 +1,7 @@
 """Generates the data figures of the paper from results/results.json.
 
 Figures 1 to 3 are schematic rather than data bearing and are drawn in TikZ
-inside paper.tex; the source is mirrored here as code/diagrams.tex.
+inside the manuscript; the source is mirrored here as code/diagrams.tex.
 
 No figure is drawn by hand and none contains a value that is not in the results
 file. Figures are written as PDF into ../../figures and as PNG into
