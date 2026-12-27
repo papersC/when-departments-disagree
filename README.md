@@ -41,6 +41,18 @@ No API key was available in the execution environment, so the drafting sample wa
 - `artefact.zip` the complete implementation. Unzip beside this file to obtain `code/`, `results/`, `figures/` and `figures_png/`.
 - `IEEEtran.cls` and `IEEEtran.bst` included so the paper compiles anywhere.
 
+## Analyses added in revision
+
+`code/revision_analyses.py` writes `results/revision_analyses.json` (about 8 minutes on two cores, requires numpy and scipy). It contains:
+
+- the simulated agent comparison repeated over ten corpora, with per corpus values (seeds 20260902 to 20269902 in steps of 1000)
+- sweeps of the retrieval depth and of a claim confidence threshold over the same ten corpora
+- standard errors for the first corpus that allow for scenarios sharing owner rules
+- paired tests with the corpus as the unit of analysis
+- Wilson intervals computed from the reported GPT-4.1 scenario counts
+
+At a retrieval depth of 4 the filtered pooled baseline (B2F) matches the proposed framework on coverage, 0.897 against 0.899. Its attribution and silent wrong answer rates remain worse.
+
 ## Reproducing
 
 Unzip `artefact.zip`, then from `code/` run `python run_experiments.py` (about 200 s) followed by `python make_figures.py`. The global seed is 20260902. `score_llm_batches.py` recomputes the operating point from the stored model returns in `results/llm_returns/`.
